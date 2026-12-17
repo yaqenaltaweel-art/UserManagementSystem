@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserManagement.Data", "UserManagement.Data\UserManagement.Data.csproj", "{3C6B7874-E3D5-45FF-9C86-90C613265646}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserManagement.Service", "UserManagement.Service\UserManagement.Service.csproj", "{C30C8107-8EC3-4DCA-82EC-83A312E930FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserManagement.API", "UserManagement.API\UserManagement.API.csproj", "{CC82F8D5-F860-438D-9D26-DE09DA0ABD63}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {3C6B7874-E3D5-45FF-9C86-90C613265646}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {3C6B7874-E3D5-45FF-9C86-90C613265646}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {3C6B7874-E3D5-45FF-9C86-90C613265646}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {3C6B7874-E3D5-45FF-9C86-90C613265646}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C30C8107-8EC3-4DCA-82EC-83A312E930FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C30C8107-8EC3-4DCA-82EC-83A312E930FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C30C8107-8EC3-4DCA-82EC-83A312E930FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C30C8107-8EC3-4DCA-82EC-83A312E930FD}.Release|Any CPU.Build.0 = Release|Any CPU
+  {CC82F8D5-F860-438D-9D26-DE09DA0ABD63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {CC82F8D5-F860-438D-9D26-DE09DA0ABD63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {CC82F8D5-F860-438D-9D26-DE09DA0ABD63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {CC82F8D5-F860-438D-9D26-DE09DA0ABD63}.Release|Any CPU.Build.0 = Release|Any CPU
+ EndGlobalSection
+EndGlobal

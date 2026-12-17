@@ -1,0 +1,12 @@
+namespace UserManagement.Service.DTOs;
+public record RegisterDto(string Name, string Email, string Password);
+public record LoginDto(string Email, string Password);
+public record RefreshDto(string RefreshToken);
+public record TokenDto(string AccessToken, string RefreshToken);
+public record CreateUserDto(string Name, string Email, string Password, int RoleId);
+public record UpdateUserDto(string Name, string Email);
+public record UserDto(int Id, string Name, string Email, int RoleId);
+public record NameDto(string Name);
+public record ItemDto(int Id, string Name);
+public record AssignRoleDto(int RoleId);
+public record AssignPermissionsDto(int[] PermissionIds);
