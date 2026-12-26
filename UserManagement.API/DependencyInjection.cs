@@ -1,10 +1,8 @@
 using System.Text;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using UserManagement.Data;
 using UserManagement.Service;
 
 namespace UserManagement.API;
@@ -36,7 +34,7 @@ public static class DependencyInjection
             {
                 OnTokenValidated = async context =>
                 {
-                    var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+                    var users = context.HttpContext.RequestServices.GetRequiredService<UserService>();
                     var identity = context.Principal?.Identity as ClaimsIdentity;
                     if (identity == null || !int.TryParse(identity.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var id))
                     {
@@ -44,18 +42,16 @@ public static class DependencyInjection
                         return;
                     }
 
-                    var user = await db.Users.Include(x => x.Role).ThenInclude(x => x.Permissions)
-                        .FirstOrDefaultAsync(x => x.Id == id);
-                    if (user == null || user.Role.IsDeleted)
+                    var permissions = await users.ReadPermissions(id);
+                    if (permissions == null)
                     {
                         context.Fail("User is inactive");
                         return;
                     }
 
-                    foreach (var permission in user.Role.Permissions)
+                    foreach (var permission in permissions)
                     {
-                        if (!permission.IsDeleted)
-                            identity.AddClaim(new Claim("Permission", permission.Name));
+                        identity.AddClaim(new Claim("Permission", permission));
                     }
                 }
             };

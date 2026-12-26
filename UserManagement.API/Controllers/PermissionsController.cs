@@ -16,13 +16,11 @@ public class PermissionsController : ControllerBase
         this.service = service;
     }
 
-    [HttpGet("read"), Authorize(Policy = "Permissions.Read")]
-    public async Task<IActionResult> ReadAll() => Ok(await service.ReadAll());
-    [HttpGet("read/{id:int}"), Authorize(Policy = "Permissions.Read")]
+    [HttpGet, Authorize(Policy = "Permissions.Read")]
+    public async Task<IActionResult> Read([FromQuery] string? name = null) => Ok(await service.Read(name));
+    [HttpGet("{id:int}"), Authorize(Policy = "Permissions.Read")]
     public async Task<IActionResult> ReadById(int id) => Ok(await service.ReadById(id));
-    [HttpGet("read-by-name"), Authorize(Policy = "Permissions.Read")]
-    public async Task<IActionResult> ReadByName(string name) => Ok(await service.ReadByName(name));
-    [HttpPost("create"), Authorize(Policy = "Permissions.Create")]
+    [HttpPost, Authorize(Policy = "Permissions.Create")]
     public async Task<IActionResult> Create(NameDto dto, [FromServices] IValidator<NameDto> validator)
     {
         var validation = await validator.ValidateAsync(dto);
@@ -32,7 +30,7 @@ public class PermissionsController : ControllerBase
         var item = await service.Create(dto);
         return CreatedAtAction(nameof(ReadById), new { id = item.Id }, item);
     }
-    [HttpPut("update/{id:int}"), Authorize(Policy = "Permissions.Update")]
+    [HttpPut("{id:int}"), Authorize(Policy = "Permissions.Update")]
     public async Task<IActionResult> Update(int id, NameDto dto, [FromServices] IValidator<NameDto> validator)
     {
         var validation = await validator.ValidateAsync(dto);
@@ -41,7 +39,7 @@ public class PermissionsController : ControllerBase
 
         return Ok(await service.Update(id, dto));
     }
-    [HttpDelete("delete/{id:int}"), Authorize(Policy = "Permissions.Delete")]
+    [HttpDelete("{id:int}"), Authorize(Policy = "Permissions.Delete")]
     public async Task<IActionResult> Delete(int id) { await service.Delete(id); return NoContent(); }
 
 }

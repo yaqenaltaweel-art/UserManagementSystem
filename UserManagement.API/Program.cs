@@ -4,6 +4,7 @@ using Scalar.AspNetCore;
 using UserManagement.Service;
 var builder = WebApplication.CreateBuilder(args);
 UserManagement.Data.DependencyInjection.RegisterServices(builder.Services, builder.Configuration);
+UserManagement.Repository.DependencyInjection.RegisterServices(builder.Services);
 UserManagement.Service.DependencyInjection.RegisterServices(builder.Services, builder.Configuration);
 UserManagement.API.DependencyInjection.RegisterServices(builder.Services, builder.Configuration);
 var app = builder.Build();
